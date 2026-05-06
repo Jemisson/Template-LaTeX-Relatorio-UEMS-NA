@@ -1,0 +1,629 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------------------------
+% Fonte
+% ---------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{csquotes}
+
+% ---------------------------
+% Idioma
+% ---------------------------
+\usepackage[brazil]{babel}
+
+% ---------------------------
+% Layout e formatação
+% ---------------------------
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+
+% ---------------------------
+% Cores, links, imagens
+% ---------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------
+% Tabelas
+% ---------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+
+% ---------------------------
+% Listas e utilitários
+% ---------------------------
+\usepackage{enumitem}
+\setlist[itemize]{topsep=6pt,itemsep=4pt,leftmargin=1.2cm}
+\setlist[enumerate]{topsep=6pt,itemsep=4pt,leftmargin=1.2cm}
+
+% ---------------------------
+% Cabeçalho e rodapé
+% ---------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize Relatório de Estágio}
+\rhead{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------------------------
+% Referências e citações
+% ---------------------------
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  giveninits=true,
+  maxcitenames=2,
+  maxbibnames=99,
+  uniquelist=false,
+  uniquename=false
+]{biblatex}
+
+\addbibresource{references.bib}
+
+\newcommand{\citelower}[1]{(\citeauthor{#1}, \citeyear{#1})}
+\newcommand{\citeauthorandyear}[1]{\citeauthor{#1} (\citeyear{#1})}
+% ---------------------------
+% Caixa de orientações
+% ---------------------------
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{orientacao}{
+  colback=gray!8,
+  colframe=blue!55,
+  boxrule=0.6pt,
+  arc=2mm,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt,
+  title=\textbf{Diretrizes de escrita - Remova esta caixa após ler as orientações}
+}
+
+% ---------------------------
+% Comandos auxiliares
+% ---------------------------
+\newcommand{\linhaassinatura}[1]{%
+  \vspace{2.5cm}
+  \noindent\hspace*{2cm}\rule{0.55\textwidth}{0.4pt}\\
+  \hspace*{2cm}#1
+}
+
+\begin{document}
+
+% =========================================================
+% CAPA / FOLHA INICIAL (MODELO UEMS SEM LINHAS)
+% =========================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[width=0.34\textwidth]{images/logo_uems.png}
+
+    \vspace{1cm}
+
+    {\Large\bfseries RELATÓRIO FINAL DE ESTÁGIO}
+\end{center}
+
+\vspace{1cm}
+
+\noindent\textbf{Estagiário (a):} (Nome completo)
+
+\vspace{0.5cm}
+
+\noindent\textbf{Unidade:} Nova Andradina
+
+\vspace{0.5cm}
+
+\noindent
+\begin{minipage}[t]{0.38\textwidth}
+\textbf{Curso:} Sistemas de Informação
+\end{minipage}
+\begin{minipage}[t]{0.28\textwidth}
+\textbf{Matrícula:}
+\end{minipage}
+\begin{minipage}[t]{0.28\textwidth}
+\textbf{Semestre:}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Empresa:}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Endereço da empresa / setor:}
+
+\vspace{0.5cm}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{Bairro:}
+\end{minipage}
+\begin{minipage}[t]{0.38\textwidth}
+\textbf{CEP:}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{Município:}
+\end{minipage}
+\begin{minipage}[t]{0.38\textwidth}
+\textbf{Estado:}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+\textbf{Telefones:}
+\end{minipage}
+\begin{minipage}[t]{0.38\textwidth}
+\textbf{E-mail:}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Supervisor (a):}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Professor (a) orientador (a):}
+
+\vfill
+
+\end{titlepage}
+
+% =========================================================
+% SEÇÕES
+% =========================================================
+
+\section{Descrição da Empresa}
+
+\begin{orientacao}
+Nesta seção, descreva a empresa ou instituição onde o estágio foi realizado.
+
+Exemplo de citação entre parênteses: \citelower{rfc6749}.
+
+Exemplo de citação textual: \citeauthorandyear{rfc6749}.
+
+Inclua, quando possível:
+\begin{itemize}
+  \item Nome da empresa e área de atuação;
+  \item Breve histórico ou contexto organizacional;
+  \item Setor/departamento em que você atuou;
+  \item Perfil dos serviços, produtos ou soluções oferecidas;
+  \item Papel do setor dentro da organização.
+\end{itemize}
+
+Evite copiar textos publicitários do site da empresa. Prefira uma descrição objetiva, acadêmica e contextualizada.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção e apague a tabela de diretrizes acima.
+
+\section{Objetivo do Estágio}
+
+\begin{orientacao}
+Nesta seção, explique \textbf{qual foi a finalidade do estágio}.
+
+Procure responder:
+\begin{itemize}
+  \item Qual foi o propósito principal da sua atuação na empresa?
+  \item Quais competências você buscava desenvolver?
+  \item O estágio estava mais voltado para desenvolvimento, suporte, análise, testes, infraestrutura, documentação ou outro foco?
+  \item Como o estágio se relaciona com sua formação acadêmica?
+\end{itemize}
+
+Sugestão de escrita:
+\begin{itemize}
+  \item Apresente um parágrafo introdutório sobre o contexto do estágio.
+  \item Em seguida, descreva o objetivo geral e, se desejar, objetivos específicos.
+\end{itemize}
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\section{Atividades e Tecnologias}
+
+\begin{orientacao}
+Esta seção deve apresentar \textbf{o que você fez} e \textbf{quais recursos técnicos utilizou}.
+
+Organize o texto de modo que o leitor compreenda:
+\begin{itemize}
+  \item quais atividades foram desenvolvidas;
+  \item como essas atividades eram executadas;
+  \item quais tecnologias, ferramentas, linguagens, plataformas ou metodologias foram utilizadas.
+\end{itemize}
+
+Sempre que possível, relacione as atividades ao contexto do projeto ou processo da empresa.
+\end{orientacao}
+
+\subsection{Atividades Desenvolvidas}
+
+\begin{orientacao}
+Descreva as atividades realizadas durante o estágio.
+
+Você pode organizar:
+\begin{itemize}
+  \item em ordem cronológica;
+  \item por tipo de atividade;
+  \item por projeto ou módulo;
+  \item por responsabilidade assumida.
+\end{itemize}
+
+Para cada atividade relevante, procure informar:
+\begin{itemize}
+  \item o que foi feito;
+  \item qual era o objetivo;
+  \item quais etapas estavam envolvidas;
+  \item sua participação direta;
+  \item resultados obtidos ou entregas realizadas.
+\end{itemize}
+
+Evite apenas listar tarefas soltas. Transforme a descrição em um texto explicativo.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta subseção.
+
+\subsection{Ferramentas e Tecnologias}
+
+\begin{orientacao}
+Apresente as principais ferramentas e tecnologias utilizadas durante o estágio.
+
+Você pode mencionar:
+\begin{itemize}
+  \item linguagens de programação;
+  \item frameworks e bibliotecas;
+  \item bancos de dados;
+  \item ferramentas de versionamento;
+  \item plataformas de design e prototipação;
+  \item softwares de comunicação e gestão de tarefas;
+  \item ferramentas de documentação, testes e deploy.
+\end{itemize}
+
+Não basta apenas citar os nomes: explique brevemente \textbf{para que cada tecnologia foi utilizada no contexto do estágio}.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta subseção.
+
+\subsection{Figuras, Telas e Evidências Visuais}
+
+\begin{orientacao}
+Utilize esta subseção para inserir imagens que ajudem a comprovar ou ilustrar as atividades desenvolvidas.
+
+Exemplos:
+\begin{itemize}
+  \item telas do sistema;
+  \item protótipos;
+  \item diagramas;
+  \item trechos de dashboards;
+  \item fluxos de processo;
+  \item quadros Kanban;
+  \item arquitetura da solução.
+\end{itemize}
+
+Toda figura deve:
+\begin{itemize}
+  \item ser citada no texto;
+  \item possuir legenda clara;
+  \item ter relação direta com o que está sendo explicado.
+\end{itemize}
+\end{orientacao}
+
+Coloque sua imagem em \texttt{images/exemplo1.png}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/exemplo1.png}
+  \caption{Substitua esta legenda pela descrição da imagem utilizada no relatório.}
+  \label{fig:exemplo1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/exemplo1.png}
+    \caption{Substitua pela descrição da imagem A.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/exemplo1.png}
+    \caption{Substitua pela descrição da imagem B.}
+  \end{subfigure}
+  \caption{Exemplo de apresentação de duas imagens relacionadas.}
+  \label{fig:duas-imagens}
+\end{figure}
+
+\section{Processo}
+
+\begin{orientacao}
+Nesta seção, explique \textbf{como o trabalho era organizado}.
+
+Você pode descrever:
+\begin{itemize}
+  \item metodologia utilizada (Kanban, Scrum, fluxo contínuo, etc.);
+  \item forma de divisão das tarefas;
+  \item reuniões realizadas;
+  \item acompanhamento das entregas;
+  \item organização do time e da comunicação;
+  \item forma de validação e revisão do trabalho.
+\end{itemize}
+
+O foco aqui é mostrar o processo de execução do estágio e a dinâmica adotada no ambiente profissional.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\subsection{Tabelas de apoio}
+
+\begin{orientacao}
+Use tabelas quando elas realmente ajudarem a organizar a informação.
+
+Exemplos de uso:
+\begin{itemize}
+  \item cronologia das atividades;
+  \item relação entre atividades e disciplinas;
+  \item estimativas de esforço;
+  \item ferramentas utilizadas por finalidade;
+  \item etapas do processo.
+\end{itemize}
+\end{orientacao}
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de estimativa de esforço (substitua pelos seus dados).}
+\label{tab:estimativas}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Pontuação} & \textbf{Tempo aproximado} \\
+\midrule
+0,5 ponto & 2 horas \\
+1 ponto   & 4 horas \\
+3 pontos  & 8 horas \\
+5 pontos  & 16 horas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Exemplo de relação atividade x disciplina.}
+\label{tab:relacao-disciplinas}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5cm} X@{}}
+\toprule
+\textbf{Atividade} & \textbf{Relação com disciplinas} \\
+\midrule
+Implementação de telas (front-end) & Programação Web, Engenharia de Software. \\
+Modelagem de dados (DER) & Banco de Dados, Análise e Projeto de Sistemas. \\
+Uso de Kanban/Trello & Gestão de Projetos, Metodologias Ágeis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{longtable}{@{}p{4cm}p{11cm}@{}}
+\caption{Exemplo de cronologia resumida.}\label{tab:cronologia}\\
+\toprule
+\textbf{Período} & \textbf{Descrição} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Período} & \textbf{Descrição} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\footnotesize Continua na próxima página...}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+Semana 1 & Onboarding, apresentação do projeto e definição de escopo.\\
+Semana 2 & Organização das tarefas e entendimento inicial da solução.\\
+Semana 3 & Desenvolvimento de funcionalidades e integração com API.\\
+Semana 4 & Revisões, testes e ajustes.\\
+Semana 5 & Validação das entregas e retrospectiva.\\
+\end{longtable}
+
+\section{Principais Contribuições}
+
+\begin{orientacao}
+Nesta seção, destaque \textbf{as contribuições mais importantes do seu estágio}.
+
+Procure responder:
+\begin{itemize}
+  \item O que você efetivamente entregou?
+  \item Em que partes do projeto seu trabalho gerou valor?
+  \item Houve melhoria de processo, organização, qualidade ou produtividade?
+  \item Seu trabalho impactou usuários, equipe ou sistema?
+\end{itemize}
+
+Dê preferência a contribuições concretas e observáveis.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\section{Aprendizado}
+
+\begin{orientacao}
+Descreva os principais aprendizados obtidos durante o estágio.
+
+Você pode dividir o texto em:
+\begin{itemize}
+  \item aprendizados técnicos;
+  \item aprendizados metodológicos;
+  \item aprendizados interpessoais e profissionais.
+\end{itemize}
+
+Explique o que você aprendeu e em qual situação esse aprendizado ocorreu.
+Sempre que fizer sentido, relacione com conteúdos estudados na graduação.
+
+Se utilizar conceitos técnicos, normas, documentação oficial, livros ou artigos, faça as devidas citações.
+
+Exemplo: autenticação e protocolos \citelower{rfc6749}.
+
+\end{orientacao}
+
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\section{Impacto}
+
+\begin{orientacao}
+Nesta seção, analise os efeitos do estágio e das atividades desenvolvidas.
+
+Você pode abordar:
+\begin{itemize}
+  \item impacto para sua formação acadêmica;
+  \item impacto para sua preparação profissional;
+  \item impacto do seu trabalho dentro da empresa;
+  \item contribuições do estágio para sua visão de carreira.
+\end{itemize}
+
+Não repita apenas o que foi feito; foque nas consequências e relevância da experiência.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\section{Desafios e Soluções}
+
+\begin{orientacao}
+Relate os principais desafios encontrados durante o estágio e como eles foram tratados.
+
+Você pode mencionar:
+\begin{itemize}
+  \item dificuldades técnicas;
+  \item problemas de comunicação;
+  \item limitações de prazo;
+  \item necessidade de aprender novas ferramentas;
+  \item mudanças de escopo;
+  \item correção de erros ou retrabalho.
+\end{itemize}
+
+Para cada desafio relevante, procure explicar:
+\begin{itemize}
+  \item qual era o problema;
+  \item por que ele ocorreu;
+  \item como foi solucionado;
+  \item o que você aprendeu com a situação.
+\end{itemize}
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+\section{Habilidades Desenvolvidas}
+
+\begin{orientacao}
+Apresente as competências desenvolvidas ou fortalecidas durante o estágio.
+
+É recomendável separar habilidades técnicas e interpessoais, explicando como elas foram exercitadas ao longo da experiência.
+\end{orientacao}
+
+\subsection{Habilidades Técnicas}
+
+\begin{orientacao}
+Inclua conhecimentos técnicos adquiridos ou aprimorados, como:
+\begin{itemize}
+  \item programação;
+  \item modelagem de dados;
+  \item uso de frameworks;
+  \item testes;
+  \item versionamento;
+  \item documentação;
+  \item infraestrutura;
+  \item análise de requisitos.
+\end{itemize}
+
+Não apenas liste: explique em que contexto cada habilidade foi desenvolvida.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta subseção.
+
+\subsection{Habilidades Interpessoais}
+
+\begin{orientacao}
+Inclua competências como:
+\begin{itemize}
+  \item comunicação;
+  \item trabalho em equipe;
+  \item organização;
+  \item responsabilidade;
+  \item proatividade;
+  \item gestão do tempo;
+  \item adaptação;
+  \item resolução de problemas.
+\end{itemize}
+
+Sempre que possível, apresente situações concretas em que essas habilidades foram exigidas.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta subseção.
+
+\section{Próximos Passos}
+
+\begin{orientacao}
+Finalize o relatório indicando perspectivas futuras.
+
+Você pode comentar:
+\begin{itemize}
+  \item o que ainda poderia ser aprimorado no projeto;
+  \item quais conhecimentos deseja aprofundar;
+  \item como pretende aplicar a experiência adquirida;
+  \item possíveis desdobramentos profissionais ou acadêmicos após o estágio.
+\end{itemize}
+
+Essa seção pode funcionar como um fechamento reflexivo do relatório.
+\end{orientacao}
+
+\vspace{0.4cm}
+Escreva aqui o conteúdo desta seção.
+
+% =========================================================
+% REFERÊNCIAS
+% =========================================================
+\newpage
+\printbibliography
+
+% =========================================================
+% ASSINATURAS
+% =========================================================
+\newpage
+\section*{Assinaturas}
+\textbf{Local e data:} Nova Andradina - MS, 21 de março de 2026
+
+\vspace{1cm}
+
+\linhaassinatura{Estagiário(a)}
+
+
+\linhaassinatura{Professor(a) Orientador(a)}
+
+
+\linhaassinatura{Supervisor(a)}
+
+\end{document}
